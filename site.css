@@ -1,0 +1,134 @@
+@font-face{font-family:Lora;src:url(/fonts/lora.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Scheherazade;src:url(/fonts/scheherazade.woff2) format("woff2");font-display:swap}
+
+:root{color-scheme:light dark;--page:#F2ECDF;--card:#FFFDF8;--ink:#1E1B16;--mut:#5F584D;--brass:#84651B;--ring-soft:#877E6E59;--fajr-sky:#F1CFCB;--fajr-ground:#E8BDB9;--fajr-text:#2A1A1C;--fajr-quiet:#5E3F42;--dhuhr-sky:#F3DFA6;--dhuhr-ground:#ECD28C;--dhuhr-text:#2A2310;--dhuhr-quiet:#5E4F22;--asr-sky:#F0C48C;--asr-ground:#E7B273;--asr-text:#2C1D0C;--asr-quiet:#5F4119;--maghrib-sky:#E99B7C;--maghrib-ground:#E3926F;--maghrib-text:#2B140C;--maghrib-quiet:#51261A;--isha-sky:#2B3160;--isha-ground:#222750;--isha-text:#F3F0FA;--isha-quiet:#C3C5E0}.feelings .anxious{--tint:#D3DCE2;--on:#4D6171}.feelings .grateful{--tint:#EFDAC0;--on:#7E592C}.feelings .guilty{--tint:#E0CED3;--on:#754E61}.feelings .hopeless{--tint:#CFD2E0;--on:#4D577F}.feelings .angry{--tint:#E8D1C7;--on:#804F3F}.feelings .lost{--tint:#DBD0E8;--on:#654F8C}.feelings .inspired{--tint:#C5E1D5;--on:#316856}@media (prefers-color-scheme:dark){:root{--page:#0E1315;--card:#1A2225;--ink:#ECE7DC;--mut:#A9A398;--brass:#D4AF5E;--ring-soft:#7C868B59;--fajr-sky:#3F2A33;--fajr-ground:#35232B;--fajr-text:#F6E9EA;--fajr-quiet:#D3B7BC;--dhuhr-sky:#3B341C;--dhuhr-ground:#322C17;--dhuhr-text:#F6EFD9;--dhuhr-quiet:#CFC297;--asr-sky:#40301A;--asr-ground:#362814;--asr-text:#F8ECDA;--asr-quiet:#D3BA94;--maghrib-sky:#472A20;--maghrib-ground:#3B2219;--maghrib-text:#FAE9E2;--maghrib-quiet:#DDB5A5;--isha-sky:#1D2246;--isha-ground:#171B39;--isha-text:#EEEDFA;--isha-quiet:#B3B6DA}.feelings .anxious{--tint:#364754;--on:#A7B7C3}.feelings .grateful{--tint:#56452D;--on:#D8B180}.feelings .guilty{--tint:#443843;--on:#BE9FA9}.feelings .hopeless{--tint:#313C52;--on:#A3A8C1}.feelings .angry{--tint:#4E3A35;--on:#CDA493}.feelings .lost{--tint:#3F3A5B;--on:#B7A5D0}.feelings .inspired{--tint:#274D45;--on:#8FC1AC}}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:7rem;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--page)}
+h1,h2{font-family:Lora,Georgia,serif;font-weight:400;text-wrap:balance}
+h2{font-size:clamp(2rem,1.2rem + 3vw,3.5rem);line-height:1.12;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.skip{position:absolute;left:-99rem;z-index:9;background:var(--card);padding:.75rem 1rem}
+.skip:focus{left:1rem;top:1rem}
+.wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.narrow{max-width:44rem}
+.small{font-size:.9375rem}
+.link{text-underline-offset:.2em;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+
+/* The first screen: the whole day, as on the store covers. */
+.hero{position:relative;height:min(100svh - 5.5rem,52rem);min-height:31rem;overflow:hidden;color:#2C1D0C;background:#E7B273}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-words{position:absolute;inset:50% 1.25rem auto;text-align:center}
+.hero h1{font-size:clamp(4rem,2.4rem + 7.5vw,8.5rem);line-height:1.02;letter-spacing:-.015em}
+.hero p{font-weight:600;font-size:clamp(1.0625rem,.95rem + .7vw,1.5rem);line-height:1.35;max-width:19em;margin:.6em auto 0;color:#4A3010;text-wrap:balance}
+.hero .soon{font-size:1rem;font-weight:400;margin-top:1.4em;color:#2C1D0C}
+.dots{stroke-dasharray:var(--dots)}
+.sun{offset-rotate:0deg}
+
+/* The small horizon of the app, as the menu. */
+.day{position:sticky;top:0;z-index:5;background:var(--bar,var(--fajr-ground));color:var(--bar-text,var(--fajr-text));border-radius:0 0 1.5rem 1.5rem;transition:background-color .5s,color .5s;box-shadow:0 1px 0 rgb(0 0 0/.06)}
+.day-inner{width:min(100% - 1rem,44rem);margin-inline:auto;padding:.35rem 0 .5rem}
+.day svg{display:block;width:100%;height:auto;overflow:visible}
+.day ul{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;padding:0;text-align:center}
+.day a{display:block;padding:.15rem 0 .4rem;text-decoration:none;font-size:clamp(.8125rem,.7rem + .5vw,.9375rem);line-height:1.3;position:relative}
+.day b{font-weight:600;display:block}
+.day span{opacity:.82;font-size:.9em}
+.day a::after{content:"";position:absolute;left:50%;bottom:0;width:2.1rem;height:3px;border-radius:2px;background:currentColor;transform:translateX(-50%) scaleX(0);transition:transform .3s}
+.day a[aria-current]::after,.day a:hover::after{transform:translateX(-50%) scaleX(1)}
+
+/* Five skies. The phone stands on the ground of each. */
+.part{position:relative;color:var(--text);background:linear-gradient(var(--sky) 0 72%,var(--ground) 72%);padding:clamp(4rem,9vw,8rem) 0 clamp(3.5rem,7vw,6rem);overflow:hidden}
+.fajr{--sky:var(--fajr-sky);--ground:var(--fajr-ground);--text:var(--fajr-text)}
+.dhuhr{--sky:var(--dhuhr-sky);--ground:var(--dhuhr-ground);--text:var(--dhuhr-text)}
+.asr{--sky:var(--asr-sky);--ground:var(--asr-ground);--text:var(--asr-text)}
+.maghrib{--sky:var(--maghrib-sky);--ground:var(--maghrib-ground);--text:var(--maghrib-text)}
+.isha{--sky:var(--isha-sky);--ground:var(--isha-ground);--text:var(--isha-text)}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2.5rem,7vw,6rem);align-items:center}
+.flip .words{order:2}
+.words{max-width:33rem}
+.words>*+*{margin-top:1.1rem}
+.words h2+p{margin-top:1.5rem}
+.centre{text-align:center;margin-inline:auto}
+.phone{justify-self:center;width:min(100%,19.5rem)}
+.phone img{border-radius:2.6rem;box-shadow:0 0 0 1px rgb(30 20 10/.16),0 1.6rem 3.5rem rgb(30 20 10/.24)}
+.reminder{display:flex;gap:.85rem;background:var(--card);color:var(--ink);border-radius:1.4rem;padding:1rem 1.1rem;max-width:26rem;font-size:.9375rem;line-height:1.45;margin-top:1.8rem!important}
+.reminder img{border-radius:.7rem;flex:none;width:2.75rem;height:2.75rem}
+.r-top{display:flex;justify-content:space-between;gap:1rem}
+.r-top b{font-weight:600}
+.r-top span{color:var(--mut)}
+dl{display:grid;gap:1.1rem;margin-top:2rem!important}
+dt{font-family:Lora,serif;font-size:1.375rem;line-height:1.3}
+
+/* A feeling, and an ayah for it. */
+.ask{margin:2.5rem auto 1.5rem;max-width:44rem;background:var(--card);color:var(--ink);border-radius:1.75rem;padding:clamp(1.1rem,3vw,2rem)}
+.feelings{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:30rem;margin-inline:auto}
+.feelings button{font:600 .9375rem/1 Inter,sans-serif;min-height:3rem;padding:0 1.1rem;border-radius:1.1rem;border:2px solid transparent;background:var(--tint);color:var(--on);cursor:pointer;transition:transform .15s,border-color .2s}
+.feelings button:active{transform:scale(.96)}
+.feelings button[aria-pressed=true]{border-color:var(--on)}
+.ayat{margin-top:1.75rem}
+.ayat article{display:none}
+.ayat article.on{display:block}
+.arabic{font-family:Scheherazade,serif;font-size:clamp(1.75rem,1.4rem + 1.6vw,2.375rem);line-height:1.85;direction:rtl;text-align:right;text-wrap:initial}
+.meaning{font-family:Lora,serif;font-size:1.1875rem;line-height:1.5;margin-top:.75rem}
+.why{color:var(--mut);font-size:.9375rem;margin-top:.75rem}
+.source{color:var(--brass);font-weight:600;font-size:.9375rem;margin-top:.5rem}
+
+.stars{position:absolute;inset:0 0 28%;background:url(/stars.svg) center top/9rem;opacity:.17;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.isha .wrap{position:relative}
+
+.after{padding:clamp(4rem,8vw,7rem) 0}
+.after h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.5rem);margin-bottom:1.25rem}
+details{border-bottom:1px solid var(--ring-soft)}
+summary{cursor:pointer;padding:1.1rem 2rem 1.1rem 0;font-weight:600;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:.4rem;top:50%;width:.55rem;height:.55rem;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details p{padding:0 2rem 1.25rem 0;color:var(--mut)}
+.write{margin-top:4rem}
+.write p{overflow-wrap:anywhere}
+
+footer{background:var(--isha-ground);color:var(--isha-text);padding:3rem 0 3.5rem;font-size:.9375rem}
+footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-bottom:1.5rem}
+footer nav a{padding:.6rem 0}
+footer p{color:var(--isha-quiet);max-width:46rem}
+footer p+p{margin-top:.75rem}
+
+/* Privacy and terms. */
+.legal-top{background:linear-gradient(var(--isha-sky) 0 62%,var(--isha-ground) 62%);color:var(--isha-text);padding:1.5rem 0 3rem}
+.legal-top a{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font:400 1.5rem/1 Lora,serif;padding:.6rem 0}
+.legal-top svg{width:1.9rem;color:#D4AF5E}
+.legal{padding:3rem 0 5rem}
+.legal h1{font-size:clamp(2.25rem,1.6rem + 2.6vw,3.25rem);line-height:1.12;margin-bottom:.75rem}
+.legal h2{font-size:1.5rem;line-height:1.3;letter-spacing:0;margin:2.5rem 0 .75rem}
+.legal p+p,.legal ul+p,.legal p+ul{margin-top:.9rem}
+.legal ul{padding-left:1.2rem}
+.legal li+li{margin-top:.6rem}
+.legal strong{font-weight:600}
+
+@media (max-width:52rem){
+  .two{grid-template-columns:1fr;gap:3rem}
+  .flip .words{order:0}
+  .part{background:linear-gradient(var(--sky) 0 80%,var(--ground) 80%)}
+  .phone{width:min(76vw,18rem)}
+  .words{max-width:none}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .sun{animation:rise 2.4s cubic-bezier(.3,.1,.2,1) both}
+  .hero-words>*{animation:come .9s .5s both}
+  .hero-words>*+*{animation-delay:.7s}
+  .hero-words .soon{animation-delay:.9s}
+  .ayat article.on{animation:come .4s both}
+}
+@keyframes rise{from{offset-distance:0%}}
+@keyframes come{from{opacity:0;transform:translateY(.6rem)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
